@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darts Pro – Rechner & Turniermodus</title>
+<style>
+:root{--bg:#0d151c;--panel:#17232d;--panel2:#21313d;--line:#354956;--txt:#f2f6f8;--muted:#a9bac5;--gold:#f2aa43;--green:#55c58a;--red:#ed7777;--blue:#77b7e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2c4351 0,#0d151c 60%);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:1120px;margin:auto;padding:25px 17px 50px}.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}h1{font-size:clamp(27px,5vw,40px);margin:0;letter-spacing:-1px}.sub{color:var(--muted);margin:4px 0 0}.tag{border:1px solid #536674;border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tab{background:#263945;color:var(--muted);padding:10px 15px}.tab.active{background:var(--gold);color:#18232b}
+.panel{display:none}.panel.active{display:block}.card{background:linear-gradient(145deg,var(--panel),#14202a);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 10px 26px #0003;margin-bottom:15px}
+h2{font-size:19px;margin:0 0 13px}h3{font-size:15px;margin:0 0 9px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #526673;border-radius:10px;background:#0e1921;color:var(--txt);font:inherit}.field textarea{min-height:74px;resize:vertical}
+button{border:0;border-radius:10px;padding:11px 14px;font:700 14px system-ui;cursor:pointer;background:#344a57;color:var(--txt)}button:hover{filter:brightness(1.12)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2aa4388;outline-offset:2px}.primary{background:var(--gold);color:#1b252c}.green{background:#286447}.red{background:#57383c}.small{padding:7px 10px;font-size:12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.check input{accent-color:var(--gold);width:17px;height:17px}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.player{background:var(--panel2);border:1px solid #405461;border-radius:13px;padding:14px;position:relative}.player.active{border:2px solid var(--gold);box-shadow:0 0 0 3px #f2aa4320}.player small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.score{font-size:51px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}.pstats{color:var(--muted);font-size:12px}.average{color:var(--gold);font-size:13px;font-weight:700;margin:3px 0 7px}.turntag{position:absolute;right:11px;top:10px;color:var(--gold);font-size:10px;font-weight:800}
+.scoreinput{font-size:24px!important;font-weight:800;text-align:center}.status{background:#0d1921;border-radius:10px;padding:11px 13px;color:var(--muted);margin-top:11px;min-height:43px}.status.good{color:var(--green)}.status.bad{color:var(--red)}
+.history{display:grid;gap:7px;max-height:250px;overflow:auto}.entry{display:flex;justify-content:space-between;gap:10px;background:#0d1921;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--muted)}.entry strong{color:var(--txt)}
+.statbox{background:#0e1921;border:1px solid #314550;border-radius:11px;padding:12px}.statbox b{font-size:25px;display:block;font-variant-numeric:tabular-nums}.statbox span{color:var(--muted);font-size:11px}
+.checkout{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}.route{background:#0e1921;border:1px solid #344956;padding:11px;border-radius:10px}.route b{color:var(--gold)}.route small{display:block;color:var(--muted);margin-top:3px}
+.cricket-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.cricket-cell{background:#0e1921;border:1px solid #344956;border-radius:9px;padding:9px 4px;text-align:center}.cricket-cell b{display:block;font-size:19px}.cricket-cell span{display:block;color:var(--muted);font-size:11px}
+.player-setup{display:flex;gap:7px;align-items:center;margin:7px 0}.player-setup input{flex:1;min-width:0}.player-setup button{flex:0 0 auto}
+.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+@media(max-width:700px){.grid,.grid3{grid-template-columns:1fr}.card{padding:14px}.score{font-size:43px}.cricket-grid{gap:4px}.cricket-cell{padding:7px 2px}}
+
+/* Modernes, neutrales Graudesign – das Vereinslogo setzt den Farbakzent */
+:root{--bg:#e9eaec;--panel:#ffffff;--panel2:#f1f2f4;--line:#d5d7da;--txt:#25282c;--muted:#737980;--gold:#555b62;--green:#4c535a;--red:#8a5555;--blue:#626a73}
+body{background:linear-gradient(145deg,#f3f4f5 0%,#e5e7e9 55%,#dfe1e4 100%);color:var(--txt)}
+main{max-width:1180px;padding-top:30px}
+.card{background:#fff;border:1px solid #d9dbde;border-radius:18px;box-shadow:0 8px 26px rgba(25,30,35,.07)}
+.tag{border-color:#d4d7da;color:#626970;background:#f7f8f9}
+.tabs{gap:7px}.tab{background:#e1e3e6;color:#535960;border:1px solid #d2d5d8}.tab.active{background:#33383e;color:#fff;border-color:#33383e}
+.field label{color:#626970}.field input,.field select,.field textarea{background:#f7f8f9;color:#25282c;border:1px solid #d0d3d7}
+button{background:#e5e7e9;color:#30353a;border:1px solid #d4d7da}button:hover{filter:brightness(.97)}.primary{background:#343a40;color:#fff;border-color:#343a40}.green{background:#555d64;color:#fff}.red{background:#eee5e5;color:#754747;border-color:#e2d3d3}
+.player{background:#f4f5f6;border:1px solid #d9dcdf}.player.active{border:2px solid #454b51;box-shadow:0 0 0 3px #454b5115}.player small{color:#7a8086}.score{color:#25292e}.average{color:#555d64}.turntag{color:#454b51}
+.status,.entry,.statbox,.route,.cricket-cell{background:#f5f6f7;color:#626970;border:1px solid #e0e2e5}.status.good{color:#3f694f}.status.bad{color:#925252}.entry strong{color:#30353a}.statbox span,.route small,.cricket-cell span{color:#737980}.route b{color:#343a40}
+.player-setup input{background:#f7f8f9;color:#25282c;border:1px solid #d0d3d7;border-radius:9px;padding:10px 12px;font:inherit}
+.brand-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.club-logo{width:82px;height:82px;object-fit:contain;border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.12);flex:0 0 auto}.setup-brand{align-items:center;margin-bottom:8px}.head{align-items:center}.head .club-logo{width:88px;height:88px}
+#setupScreen{background:#fff!important;border-color:#d9dbde!important;box-shadow:0 16px 42px rgba(25,30,35,.09)!important}
+.foot{color:#858b91}
+@media(max-width:520px){.club-logo{width:66px;height:66px}.head .club-logo{width:72px;height:72px}.setup-brand{align-items:flex-start}}
+
+</style></head>
+<body><main>
+<section id="setupScreen" class="card" style="max-width:680px;margin:7vh auto 0;padding:26px">
+ <div class="brand-head setup-brand"><div><h1 style="margin-bottom:6px">Darts Pro</h1><p class="sub" style="margin-bottom:22px">Richte dein Spiel ein, bevor das Scoreboard startet.</p></div><img class="club-logo" src="data:image/webp;base64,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" alt="Vereinslogo"></div>
+ <h2>Spieler</h2><div id="startPlayerInputs"></div>
+ <button id="startAddPlayer" class="small" style="margin:8px 0 20px">+ Spieler hinzufügen</button>
+ <div class="grid">
+  <div class="field"><label for="startingPlayer">Wer beginnt?</label><select id="startingPlayer"></select></div>
+  <div class="field"><label for="startingMode">Spielmodus</label><select id="startingMode"><option value="x01-501">501 · Double-Out</option><option value="x01-301">301 · Double-Out</option></select></div>
+ </div>
+ <button id="startGame" class="primary" style="width:100%;margin-top:20px">Spiel starten</button>
+</section>
+<div id="appContent" class="hidden">
+<header class="head"><div><h1>Darts Pro</h1><p class="sub">Spielrechner · Checkout-Hilfe · Turniermodus · Statistiken</p><span class="tag">Offline nutzbar · Daten bleiben lokal</span></div><img class="club-logo" src="data:image/webp;base64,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" alt="Vereinslogo"></header>
+<nav class="tabs"><button class="tab active" data-tab="game">Spiel</button><button class="tab" data-tab="checkout">Checkout-Rechner</button><button class="tab" data-tab="stats">Statistik</button><button class="tab" data-tab="settings">Einstellungen</button></nav>
+
+<section id="game" class="panel active">
+ <div class="card"><div class="row" style="justify-content:space-between"><div><h2 id="modeTitle">501 · Double-Out</h2><p class="muted" id="legInfo">Leg 1 · Set 1</p></div><div class="field" style="max-width:190px"><label for="quickMode">Spielmodus</label><select id="quickMode"><option value="x01-501">501</option><option value="x01-301">301</option></select></div></div>
+ <div id="x01board" class="players"></div><div id="cricketboard" class="hidden"></div></div>
+ <div class="grid">
+  <div class="card"><h2 id="entryTitle">Aufnahme eintragen</h2>
+   <div id="x01entry">
+    <div class="field"><label for="points">Punkte der Aufnahme (0–180)</label><input id="points" class="scoreinput" type="number" min="0" max="180" step="1" value="60" inputmode="numeric"></div>
+    <div class="row" style="margin-top:10px"><label class="check"><input type="checkbox" id="checkoutAttempt"> Checkout versucht</label></div><p class="muted" style="margin:7px 0 0">Ein Restscore von 0 wird automatisch als Checkout gewertet – kein zusätzliches Anklicken nötig.</p>
+    <button class="primary" id="addScore" style="width:100%;margin-top:12px">Punkte eintragen</button>
+   </div>
+   <div id="cricketentry" class="hidden">
+    <div class="field"><label for="cricketHits">Getroffene Felder (z. B. T20, 20, D19, 18)</label><input id="cricketHits" placeholder="T20, 20, D19"></div>
+    <p class="muted">Erlaubt: 15–20 und Bull. S = einfach, D = doppelt, T = dreifach. Ohne Präfix zählt ein Treffer einfach.</p>
+    <button class="primary" id="addCricket" style="width:100%">Aufnahme eintragen</button>
+   </div>
+   <div class="status" id="status" aria-live="polite">Spieler 1 beginnt. Gute Darts!</div>
+   <div class="row" style="margin-top:10px"><button id="undo">↶ Zurück</button><button id="newLeg" class="hidden">Neues Leg</button><button class="red" id="resetGame">Spiel zurücksetzen</button></div>
+  </div>
+  <div class="card"><h2>Match-Stand</h2><div class="grid3">
+   <div class="statbox"><b id="legNo">1</b><span>Aktuelles Leg</span></div><div class="statbox"><b id="setNo">1</b><span>Aktuelles Set</span></div><div class="statbox"><b id="legsTarget">3</b><span>Legs pro Set</span></div>
+  </div><p class="muted" style="margin-top:12px">Der Spieler, der ein Leg gewinnt, erhält einen Leg-Punkt. Nach Erreichen des Leg-Ziels gewinnt er das Set. Die Sets entscheiden das Match.</p><div id="matchStand" class="history"></div></div>
+ </div>
+ <div class="card"><h2>Spielverlauf</h2><div id="history" class="history"><p class="muted">Noch keine Aufnahmen eingetragen.</p></div></div>
+</section>
+
+<section id="checkout" class="panel">
+ <div class="card"><h2>Checkout-Rechner</h2><p class="muted">Gib deinen Restscore ein. Der Rechner sucht mögliche Wege mit maximal drei Darts und Double-Out (Doppel oder Bull als letzter Dart).</p>
+  <div class="grid"><div class="field"><label for="checkoutScore">Restscore (2–170)</label><input id="checkoutScore" type="number" min="2" max="170" value="170"></div><div class="field"><label for="checkoutDarts">Verfügbare Darts</label><select id="checkoutDarts"><option value="3">3 Darts</option><option value="2">2 Darts</option><option value="1">1 Dart</option></select></div></div>
+  <button class="primary" id="findCheckout" style="margin-top:12px">Checkouts anzeigen</button><div id="checkoutResults" class="checkout" style="margin-top:14px"></div>
+ </div>
+</section>
+
+<section id="stats" class="panel">
+ <div class="card"><h2>Spielstatistik</h2><p class="muted">Die Werte beziehen sich auf das aktuelle Match und werden aus den eingetragenen Aufnahmen berechnet.</p><div id="statsTable"></div></div>
+</section>
+
+<section id="settings" class="panel">
+ <div class="card"><h2>Spieler & Turnier</h2><p class="muted">Bis zu 8 Spieler. Namen und Matchformat können vor oder während eines Spiels geändert werden; ein Neustart setzt die Wertung zurück.</p>
+  <div id="playerInputs"></div><button id="addPlayer" class="small" style="margin:8px 0 16px">+ Spieler hinzufügen</button>
+  <div class="grid">
+   <div class="field"><label for="legsToWin">Legs pro Set (z. B. 3 = Best of 5)</label><select id="legsToWin"><option value="1">1 Leg</option><option value="2">2 Legs</option><option value="3" selected>3 Legs</option><option value="4">4 Legs</option><option value="5">5 Legs</option></select></div>
+   <div class="field"><label for="setsToWin">Sets zum Matchgewinn</label><select id="setsToWin"><option value="1">1 Set</option><option value="2" selected>2 Sets</option><option value="3">3 Sets</option><option value="4">4 Sets</option><option value="5">5 Sets</option></select></div>
+  </div>
+  <div class="row" style="margin-top:13px"><label class="check"><input type="checkbox" id="doubleOut" checked> Double-Out bei 301 / 501</label></div>
+  <button class="primary" id="applySettings" style="margin-top:14px">Einstellungen übernehmen & neues Match</button>
+ </div>
+</section>
+<p class="foot">Darts Pro · Lokale Browser-Anwendung · Cricket: Standardvariante 15–20 + Bull, ohne Double-In</p>
+</div>
+</main>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ let players=['Spieler 1','Spieler 2'],mode='x01',startScore=501,scores=[],current=0,legStarter=0,legs=[],sets=[],legNo=1,setNo=1,history=[],legOver=false,matchOver=false,cricket=[],log=[];
+ const targets=[20,19,18,17,16,15,25];
+ const names=()=>players.slice();
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function initMatch(){
+  const q=$('quickMode').value; mode='x01'; startScore=q==='x01-301'?301:501;
+  scores=players.map(()=>startScore);legs=players.map(()=>0);sets=players.map(()=>0);cricket=players.map(()=>Object.fromEntries(targets.map(t=>[t,0])));current=Math.max(0,Math.min(players.length-1,Number($('startingPlayer').value)||0));legStarter=current;
+  legNo=1;setNo=1;history=[];log=[];legOver=false;matchOver=false;
+  $('modeTitle').textContent=mode==='cricket'?'Cricket':' '+startScore+' · '+($('doubleOut').checked?'Double-Out':'Straight-Out');
+  $('x01entry').classList.toggle('hidden',mode==='cricket');$('cricketentry').classList.toggle('hidden',mode!=='cricket');$('x01board').classList.toggle('hidden',mode==='cricket');$('cricketboard').classList.toggle('hidden',mode!=='cricket');
+  $('entryTitle').textContent=mode==='cricket'?'Cricket-Aufnahme eintragen':'Aufnahme eintragen';
+  msg(names()[current]+' beginnt. Viel Erfolg!','good');render();
+ }
+ function msg(t,k=''){ $('status').textContent=t;$('status').className='status '+k;}
+ function render(){
+  const n=names();
+  if(mode==='x01'){
+   $('x01board').innerHTML=players.map((p,i)=>`<article class="player ${i===current&&!legOver&&!matchOver?'active':''}"><span class="turntag">${i===current&&!legOver&&!matchOver?'AM ZUG':''}</span><small>${esc(p)}</small><div class="score">${scores[i]}</div><div class="average">Average: ${playerAverage(i)}</div><div class="pstats">${legs[i]} Legs · ${sets[i]} Sets</div></article>`).join('');
+  } else {
+   $('cricketboard').innerHTML=`<div class="players">${players.map((p,i)=>`<article class="player ${i===current&&!legOver&&!matchOver?'active':''}"><span class="turntag">${i===current&&!legOver&&!matchOver?'AM ZUG':''}</span><small>${esc(p)}</small><div class="score" style="font-size:34px">${cricketPoints(i)} <span style="font-size:12px;color:var(--muted)">Pkt.</span></div><div class="cricket-grid">${targets.map(t=>`<div class="cricket-cell"><b>${cricket[i][t]>=3?'✓':'/'.repeat(cricket[i][t])||'–'}</b><span>${t===25?'Bull':t}</span></div>`).join('')}</div><div class="pstats">${legs[i]} Legs · ${sets[i]} Sets</div></article>`).join('')}</div>`;
+  }
+  $('legInfo').textContent=`Leg ${legNo} · Set ${setNo}`;$('legNo').textContent=legNo;$('setNo').textContent=setNo;$('legsTarget').textContent=$('legsToWin').value;
+  $('matchStand').innerHTML=players.map((p,i)=>`<div class="entry"><span>${esc(p)}</span><strong>${sets[i]} Sets · ${legs[i]} Legs</strong></div>`).join('');
+  $('history').innerHTML=history.length?history.slice(-35).reverse().map(h=>`<div class="entry"><span>${esc(h.name)} · ${h.label}</span><strong>${esc(h.result)}</strong></div>`).join(''):'<p class="muted">Noch keine Aufnahmen eingetragen.</p>';
+  renderStats();
+ }
+ function cricketPoints(i){return log.filter(x=>x.mode==='cricket'&&x.player===i).reduce((a,x)=>a+(x.points||0),0);}
+ function playerAverage(i){const turns=log.filter(h=>h.mode==='x01'&&h.player===i&&!h.bust);const darts=turns.length*3;const points=turns.reduce((a,h)=>a+h.points,0);return darts?(points/darts*3).toFixed(1):'–';}
+ function nextTurn(){current=(current+1)%players.length;}
+ function record(h){history.push(h);log.push(h);}
+ function winLeg(winner){
+  legs[winner]++;
+  if(legs[winner]>=Number($('legsToWin').value)){
+   sets[winner]++;legs=legs.map(()=>0);
+   if(sets[winner]>=Number($('setsToWin').value)){matchOver=true;legOver=true;msg(players[winner]+' gewinnt das Match! 🏆','good');return;}
+   setNo++;legNo=1;
+  } else {legNo++;}
+  // Das nächste Leg beginnt automatisch mit dem nächsten Spieler der Startreihenfolge.
+  legStarter=(legStarter+1)%players.length;current=legStarter;
+  scores=players.map(()=>startScore);cricket=players.map(()=>Object.fromEntries(targets.map(t=>[t,0])));
+  legOver=false;msg(players[winner]+' gewinnt das Leg! Neues Leg: '+players[current]+' beginnt. 🎯','good');
+ }
+ function startNextLeg(){
+  if(matchOver){msg('Das Match ist beendet. Starte ein neues Match über die Einstiegsmaske.','good');return;}
+  if(!legOver){msg('Das aktuelle Leg läuft noch.','bad');return;}
+  scores=players.map(()=>startScore);current=legStarter;legOver=false;msg('Neues Leg: '+players[current]+' beginnt.','good');render();
+ }
+ function addX01(){
+  if(legOver||matchOver){msg('Das Leg ist beendet. Starte das nächste Leg.','bad');return;}
+  const raw=$('points').value,p=Number(raw);if(raw===''||!Number.isInteger(p)||p<0||p>180){msg('Bitte eine ganze Punktzahl von 0 bis 180 eingeben.','bad');return;}
+  const before=scores[current],after=before-p,doubleOut=$('doubleOut').checked,attempt=$('checkoutAttempt').checked,finish=after===0;
+  const bust=after<0||(doubleOut&&after===1);
+  const who=current,n=players[who];if(!bust)scores[who]=after;
+  record({mode:'x01',player:who,name:n,points:p,bust,attempt,finish:!bust&&after===0,label:'Aufnahme',result:bust?`Bust · bleibt ${before}`:`${p} Punkte · Rest ${scores[who]}`,before,after:scores[who],currentBefore:who,legStarterBefore:legStarter,legsBefore:legs.slice(),setsBefore:sets.slice(),legNo,setNo});
+  $('points').value='';$('checkoutAttempt').checked=false;
+  if(!bust&&after===0)winLeg(who);else{nextTurn();msg(bust?`Bust! ${n} bleibt bei ${before}.`:`${n}: ${p} Punkte. ${players[current]} ist am Zug.`,bust?'bad':'');}
+  render();
+ }
+ function parseHit(token){
+  const m=token.trim().toUpperCase().match(/^([SDT]?)(BULL|25|20|19|18|17|16|15)$/);if(!m)return null;
+  let mult=m[1]==='T'?3:m[1]==='D'?2:1, target=m[2]==='BULL'||m[2]==='25'?25:Number(m[2]);if(target===25&&mult===3)return null;
+  return {target,mult,label:(m[1]||'S')+(target===25?'BULL':target)};
+ }
+ function addCricket(){
+  if(legOver||matchOver){msg('Das Leg ist beendet.','bad');return;}
+  const raw=$('cricketHits').value.trim();if(!raw){msg('Bitte bis zu drei Treffer eingeben, z. B. T20, 20, D19.','bad');return;}
+  const toks=raw.split(/[,\s]+/).filter(Boolean);if(toks.length>3){msg('Pro Aufnahme sind maximal drei Treffer erlaubt.','bad');return;}
+  const hits=toks.map(parseHit);if(hits.some(x=>!x)){msg('Ungültiger Treffer. Nutze S/D/T mit 15–20 oder Bull.','bad');return;}
+  const who=current, before=JSON.parse(JSON.stringify(cricket[who]));let points=0;
+  hits.forEach(hit=>{
+   let remaining=hit.mult;
+   const already=cricket[who][hit.target];const add=Math.min(remaining,Math.max(0,3-already));cricket[who][hit.target]+=add;remaining-=add;
+   if(remaining>0){
+    const opponentsClosed=players.every((_,i)=>i===who||cricket[i][hit.target]>=3);
+    if(!opponentsClosed)points+=remaining*(hit.target===25?25:hit.target);
+   }
+  });
+  const won=players.every((_,i)=>i===who||targets.every(t=>cricket[who][t]>=3||cricket[i][t]>=3)) && players.every((_,i)=>i===who||cricket[i]&&targets.every(t=>cricket[i][t]>=3)||cricketPoints(who)>=cricketPoints(i));
+  // Cricket win: all targets closed and score >= every opponent.
+  const closed=targets.every(t=>cricket[who][t]>=3);const ahead=players.every((_,i)=>i===who||cricketPoints(who)>=cricketPoints(i));
+  record({mode:'cricket',player:who,name:players[who],label:'Cricket',result:`${hits.map(h=>h.label).join(' / ')} · +${points} Punkte`,points,hits:hits.map(h=>h.label),before,cricketBefore:before,legsBefore:legs.slice(),setsBefore:sets.slice(),currentBefore:who,legStarterBefore:legStarter,legNo,setNo});
+  $('cricketHits').value='';
+  if(closed&&ahead)winLeg(who);else{nextTurn();msg(`${players[who]}: ${hits.map(h=>h.label).join(', ')}. ${players[current]} ist am Zug.`,'');}
+  render();
+ }
+ function undo(){
+  const h=history.pop();if(!h){msg('Noch kein Zug zum Zurücknehmen.');return;}
+  log.pop();current=h.currentBefore;legStarter=h.legStarterBefore??current;legNo=h.legNo;setNo=h.setNo;legs=h.legsBefore;sets=h.setsBefore;legOver=false;matchOver=false;
+  if(h.mode==='x01')scores[h.player]=h.before;else cricket[h.player]=h.cricketBefore;
+  msg('Letzter Zug wurde zurückgenommen.');render();
+ }
+ function renderStats(){
+  const rows=players.map((p,i)=>{
+   const turns=log.filter(h=>h.mode==='x01'&&h.player===i),valid=turns.filter(h=>!h.bust),darts=valid.length*3;
+   const total=valid.reduce((a,h)=>a+h.points,0),first9=valid.slice(0,3).reduce((a,h)=>a+h.points,0);
+   const attempts=turns.filter(h=>h.attempt).length,finishes=turns.filter(h=>h.finish).length;
+   return `<tr><td>${esc(p)}</td><td>${darts?((total/darts)*3).toFixed(1):'–'}</td><td>${valid.length>=3?((first9/9)*3).toFixed(1):'–'}</td><td>${attempts?Math.round(finishes/attempts*100)+'%':'–'}</td><td>${turns.length}</td></tr>`;
+  }).join('');
+  $('statsTable').innerHTML=mode==='cricket'?'<p class="muted">Average, First 9 und Checkoutquote werden für X01-Spiele berechnet. Wechsle zu 301 oder 501, um diese Statistiken zu erfassen.</p>':`<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:var(--muted);text-align:left"><th>Spieler</th><th>3-Dart-Average</th><th>First 9</th><th>Checkoutquote</th><th>Aufnahmen</th></tr></thead><tbody>${rows}</tbody></table></div><p class="muted" style="margin-top:10px">Hinweis: Der Average wird aus nicht-Bust-Aufnahmen berechnet. First 9 basiert auf den ersten drei gültigen Aufnahmen je Spieler. Für die Checkoutquote bitte „Checkout versucht“ markieren; ein erfolgreicher Checkout wird beim Leggewinn erfasst.</p>`;
+ }
+ function renderPlayerInputs(){
+  $('playerInputs').innerHTML=players.map((p,i)=>`<div class="player-setup"><input data-player="${i}" value="${esc(p)}" aria-label="Name Spieler ${i+1}" maxlength="24"><button class="red small" data-remove="${i}" ${players.length<=2?'disabled':''}>Entfernen</button></div>`).join('');
+  $('playerInputs').querySelectorAll('[data-player]').forEach(el=>el.addEventListener('change',()=>{players[Number(el.dataset.player)]=el.value.trim()||`Spieler ${Number(el.dataset.player)+1}`;render();}));
+  $('playerInputs').querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{if(players.length<=2)return;players.splice(Number(el.dataset.remove),1);initMatch();renderPlayerInputs();}));
+ }
+ function checkoutRoutes(score,maxDarts){
+  const darts=[];for(let n=1;n<=20;n++){darts.push({v:n,l:'S'+n});darts.push({v:2*n,l:'D'+n});darts.push({v:3*n,l:'T'+n});}
+  darts.push({v:25,l:'25'});darts.push({v:50,l:'Bull'});
+  const finishes=[];for(let n=1;n<=20;n++)finishes.push({v:2*n,l:'D'+n});finishes.push({v:50,l:'Bull'});
+  let results=[];
+  function walk(rem,depth,path){
+   if(depth===1){finishes.forEach(f=>{if(f.v===rem)results.push([...path,f.l]);});return;}
+   darts.forEach(d=>{if(d.v<rem&&d.v<=180)walk(rem-d.v,depth-1,[...path,d.l]);});
+  }
+  for(let d=1;d<=maxDarts;d++)walk(score,d,[]);
+  const unique=[...new Map(results.map(r=>[r.join(' · '),r])).values()];
+  return unique.slice(0,30);
+ }
+ $('findCheckout').addEventListener('click',()=>{
+  const s=Number($('checkoutScore').value),d=Number($('checkoutDarts').value);
+  if(!Number.isInteger(s)||s<2||s>170){$('checkoutResults').innerHTML='<p class="muted">Bitte einen Restscore zwischen 2 und 170 eingeben.</p>';return;}
+  const r=checkoutRoutes(s,d);$('checkoutResults').innerHTML=r.length?r.map((x,i)=>`<div class="route"><b>${x.join(' → ')}</b><small>${x.length} Dart${x.length>1?'s':''} · Variante ${i+1}</small></div>`).join(''):'<p class="muted">Kein Checkout mit dieser Dart-Anzahl gefunden.</p>';
+ });
+ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
+ $('addScore').addEventListener('click',addX01);$('points').addEventListener('keydown',e=>{if(e.key==='Enter')addX01();});$('addCricket').addEventListener('click',addCricket);
+ $('undo').addEventListener('click',undo);$('newLeg').addEventListener('click',startNextLeg);$('resetGame').addEventListener('click',initMatch);
+ $('quickMode').addEventListener('change',initMatch);
+ $('addPlayer').addEventListener('click',()=>{if(players.length>=8){msg('Maximal 8 Spieler möglich.','bad');return;}players.push('Spieler '+(players.length+1));initMatch();renderPlayerInputs();renderStartPlayers();});
+ $('applySettings').addEventListener('click',()=>{players=[...$('playerInputs').querySelectorAll('[data-player]')].map((e,i)=>e.value.trim()||`Spieler ${i+1}`);if(players.length<2)players=['Spieler 1','Spieler 2'];initMatch();renderPlayerInputs();renderStartPlayers();});
+ $('legsToWin').addEventListener('change',()=>{$('legsTarget').textContent=$('legsToWin').value;});
+ function renderStartPlayers(){
+  $('startPlayerInputs').innerHTML=players.map((p,i)=>`<div class="player-setup"><input data-start-player="${i}" value="${esc(p)}" maxlength="24" aria-label="Name Spieler ${i+1}"><button class="red small" data-start-remove="${i}" ${players.length<=2?'disabled':''}>Entfernen</button></div>`).join('');
+  $('startPlayerInputs').querySelectorAll('[data-start-remove]').forEach(b=>b.addEventListener('click',()=>{if(players.length<=2)return;players.splice(Number(b.dataset.startRemove),1);renderStartPlayers();}));
+  const sel=$('startingPlayer'),old=Number(sel.value)||0;sel.innerHTML=players.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join('');sel.value=String(Math.min(old,players.length-1));
+ }
+ $('startAddPlayer').addEventListener('click',()=>{if(players.length>=8)return;players.push('Spieler '+(players.length+1));renderStartPlayers();});
+ $('startGame').addEventListener('click',()=>{
+  players=[...$('startPlayerInputs').querySelectorAll('[data-start-player]')].map((e,i)=>e.value.trim()||`Spieler ${i+1}`);
+  $('quickMode').value=$('startingMode').value;
+  renderPlayerInputs();$('setupScreen').classList.add('hidden');$('appContent').classList.remove('hidden');initMatch();
+ });
+ renderStartPlayers();renderPlayerInputs();$('checkoutScore').value='170';
+ $('quickMode').value='x01-501';$('startingMode').value='x01-501';
+ // Das Scoreboard erscheint erst nach Bestätigung der Einstiegsmaske.
+ $('appContent').classList.add('hidden');
+
+})();
+</script></body></html>
